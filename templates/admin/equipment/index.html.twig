@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des équipements{% endblock %}
+
+{% block body %}
+
+    <div class="container">
+
+        <h1>Liste des équipements</h1>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Icone</th>
+                <th>Nombre de lieux</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for equipment in equipments %}
+                <tr>
+                    <td>{{ equipment.name }}</td>
+                    <td>{{ equipment.icon }}</td>
+                    <td>{{ equipment.places|length }}</td>
+                    <td>
+
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+{% endblock %}

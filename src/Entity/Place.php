@@ -46,9 +46,45 @@ class Place
     #[Gedmo\Slug(fields: ['name'])]
     private ?string $slug = null;
 
+    // src/Entity/Place.php
+    #[ORM\OneToMany(mappedBy: 'place', targetEntity: Comment::class, orphanRemoval: true)]
+    #[ORM\OrderBy(['createdAt' => 'DESC'])] // commentaires les plus récents en premier
+    private Collection $comments;
+
     public function __construct()
     {
         $this->equipments = new ArrayCollection();
+        $this->comments = new ArrayCollection(); // ← ajoute aussi si tu as cette relation
+    }
+
+    /**
+     * @return Collection<int, Comment>
+     */
+    public function getComments(): Collection
+    {
+        return $this->comments;
+    }
+
+    public function addComment(Comment $comment): static
+    {
+        if (!$this->comments->contains($comment)) {
+            $this->comments->add($comment);
+            $comment->setPlace($this);
+        }
+
+        return $this;
+    }
+
+    public function removeComment(Comment $comment): static
+    {
+        if ($this->comments->removeElement($comment)) {
+            // set the owning side to null (unless already changed)
+            if ($comment->getPlace() === $this) {
+                $comment->setPlace(null);
+            }
+        }
+
+        return $this;
     }
 
     public function getId(): ?int
